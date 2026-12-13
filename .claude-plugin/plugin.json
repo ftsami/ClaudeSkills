@@ -1,0 +1,10 @@
+{
+  "name": "development-team",
+  "version": "1.0.0",
+  "description": "Coordinate eight focused Claude Code subagents to plan, implement, verify, review, and prepare software changes for release.",
+  "author": {
+    "name": "Sami Ullah",
+    "url": "https://github.com/ftsami"
+  },
+  "repository": "https://github.com/ftsami/ClaudeSkills"
+}
