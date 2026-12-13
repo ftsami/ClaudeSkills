@@ -1,0 +1,41 @@
+TEAM INVITES • Sami Ullah
+Eight prompts for Claude Code or Codex
+
+Paste the shared brief and the role you need into a session with your project open. These are example requirements. Replace them with your product policy. No plugin is required for the plain-language prompts.
+
+SHARED BRIEF
+Review team invitations in this project. Stay read-only. Assume an unused invite expires exactly 24 hours after creation, only the invited account can accept it, and a team can have only one membership per account. Flag conflicts with existing requirements. Cite file paths and relevant symbols. Separate observed behavior from proposals. Mark each check as passed, failed or unverified with evidence. Do not claim a proposed test ran.
+
+1  Product analyst
+Turn the policy into Given / When / Then examples for a first join, an expired link, a retry and a different account. List remaining decisions.
+Check — An invite sent Monday at noon UTC expires Tuesday at noon UTC. Ask whether resending should invalidate older links.
+
+2  Solution architect
+Trace the invite from link to server response to screen. Return a table of states, permitted actions and resulting membership changes. Identify who owns each decision.
+Check — For the intended account, pending offers Join, expired offers Request a new link, and already accepted opens the team if membership still exists.
+
+3  Frontend engineer
+Draft the expired-link screen, its primary action and what happens if the request fails. Identify which existing components can handle it.
+Check — Example copy: “This invite expired after 24 hours.” Action: “Request a new link.” Confirm success only after the server acknowledges the request.
+
+4  Backend engineer
+Trace two attempts by the same person. Assume the first write succeeds but the response never reaches the browser. Explain what the retry returns and what remains in storage.
+Check — One team membership after both attempts. Show the existing membership on retry instead of creating another.
+
+5  QA engineer
+Design a fixed-clock test matrix with fresh unused invites created at the same instant for separate accounts. Include expected UI, API outcome and membership count. Locate matching tests. Mark missing coverage.
+Check — At elapsed 23:59:59 allow one join. At 24:00:00 and 24:00:01 reject the unused invite with zero memberships. Reusing the first invite would mix expiry with prior acceptance.
+
+6  Security reviewer
+Review how the server matches the signed-in account to the intended recipient. Cite the decision point and the test that confirms a mismatch leaves the invite untouched.
+Check — The other account gets no membership. The intended recipient can still join before expiry.
+
+7  Code reviewer
+Review the final change for two simultaneous attempts on the same invite. Cite the operation that enforces uniqueness and the test that covers concurrent requests. Separate confirmed issues from open questions.
+Check — Look for a database uniqueness constraint on team and account, or equivalent atomic protection. A disabled button alone cannot establish this.
+
+8  Release engineer
+Propose a pilot for one team. Identify who monitors failures, how to pause expansion, and how to keep existing memberships intact. Do not deploy.
+Check — If a valid invite fails, pause expansion. Inspect the failure reason without logging raw invite links. Recheck the affected case and verify existing memberships before resuming.
+
+These are expected outcomes for an example feature. No application test results are implied.
