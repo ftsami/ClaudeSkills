@@ -1,0 +1,5 @@
+url,status,canonical,robots,inlinks
+https://example.com/,200,https://example.com/,index,8
+https://example.com/old,301,,,2
+https://example.com/quote,200,https://example.com/quote,"noindex,follow",4
+https://example.com/new,200,https://example.com/new,index,3
